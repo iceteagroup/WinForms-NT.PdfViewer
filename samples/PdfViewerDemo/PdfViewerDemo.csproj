@@ -1,0 +1,28 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A window with the PDF viewer: opens core/samples/files/sample.pdf, or the file given on the command line. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>WinExe</OutputType>
+    <UsesWinFormsNT>true</UsesWinFormsNT>
+    <!-- Desktop backends: Win32 on Windows, AppKit on macOS, SDL3 elsewhere. -->
+    <WinFormsNTBackends>true</WinFormsNTBackends>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/WinFormsNT.PdfViewer/WinFormsNT.PdfViewer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(PdfViewerCoreRoot)samples/files/sample.pdf" Link="sample.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.Drawing" />
+    <Using Include="System.Windows.Forms" />
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Solution>
+  <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
+  <Folder Name="/core/">
+    <Project Path="core/src/PdfViewer.Core/PdfViewer.Core.csproj" />
+    <Project Path="core/tests/PdfViewer.Tests/PdfViewer.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/WinFormsNT.PdfViewer/WinFormsNT.PdfViewer.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/PdfViewerDemo/PdfViewerDemo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinFormsNT.PdfViewer.Tests/WinFormsNT.PdfViewer.Tests.csproj" />
+  </Folder>
+  <!-- WinForms-NT from the checkout next to this one (../winforms-nt): Visual Studio restores only the projects of the open solution. -->
+  <Folder Name="/winforms-nt/">
+    <Project Path="../winforms-nt/src/System.Windows.Forms/System.Windows.Forms.csproj" />
+    <Project Path="../winforms-nt/src/System.Windows.Forms.Sdl/System.Windows.Forms.Sdl.csproj" />
+    <Project Path="../winforms-nt/src/System.Windows.Forms.Win32/System.Windows.Forms.Win32.csproj" />
+    <Project Path="../winforms-nt/src/System.Windows.Forms.Mac/System.Windows.Forms.Mac.csproj" />
+    <Project Path="../winforms-nt/src/System.Windows.Forms.WebView.Mac/System.Windows.Forms.WebView.Mac.csproj" />
+  </Folder>
+</Solution>

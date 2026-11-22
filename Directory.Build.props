@@ -1,0 +1,40 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+    <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
+    <PdfViewerCoreRoot>$(MSBuildThisFileDirectory)core/</PdfViewerCoreRoot>
+    <Version>1.0.0-preview.1</Version>
+    <!-- WinForms-NT: the sibling checkout (built from source with project references) when it exists, otherwise the
+         WinForms-NT NuGet package. -->
+    <WinFormsNTRoot Condition="'$(WinFormsNTRoot)' == ''">$(MSBuildThisFileDirectory)../winforms-nt/</WinFormsNTRoot>
+    <WinFormsNTFromSource Condition="'$(WinFormsNTFromSource)' == '' and Exists('$(WinFormsNTRoot)src/System.Windows.Forms/System.Windows.Forms.csproj')">true</WinFormsNTFromSource>
+    <WinFormsNTVersion Condition="'$(WinFormsNTVersion)' == ''">1.0.0-preview.1</WinFormsNTVersion>
+    <!-- The lowest WinForms-NT version the package depends on (on nuget.org). -->
+    <WinFormsNTPackageVersion Condition="'$(WinFormsNTPackageVersion)' == ''">1.0.0-preview.1</WinFormsNTPackageVersion>
+    <!-- The SDM version WinForms-NT is built with, read from its Directory.Build.props (it changes with WinForms-NT:
+         a copy here would downgrade it, NU1605). -->
+    <SdmVersion Condition="'$(SdmVersion)' == '' and '$(WinFormsNTFromSource)' == 'true'">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(WinFormsNTRoot)Directory.Build.props')), '(?&lt;=&lt;SdmVersion&gt;)[^&lt;]+').Value)</SdmVersion>
+    <Authors>Gianluca Pivato, Ice Tea Group</Authors>
+    <Company>Ice Tea Group LLC</Company>
+    <Copyright>Copyright (c) Ice Tea Group LLC</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- The packages point to IceTeaGroup (github.com/IceTeaGroup), where the repositories are going public: the project
+         and repository URLs, and the images and links of the package readme (core/build/PdfViewer.PackageReadme.targets
+         makes its relative paths absolute). -->
+    <PackageRepositoryOwner Condition="'$(PackageRepositoryOwner)' == ''">IceTeaGroup</PackageRepositoryOwner>
+    <PackageRepositoryName>WinForms-NT.PdfViewer</PackageRepositoryName>
+    <PackageProjectUrl>https://github.com/$(PackageRepositoryOwner)/$(PackageRepositoryName)</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/$(PackageRepositoryOwner)/$(PackageRepositoryName)</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>pdf;pdf-viewer;pdfium;winforms;winforms-nt;annotations;forms;redaction;cross-platform;android;ios</PackageTags>
+    <PackageIcon>package-icon.png</PackageIcon>
+  </PropertyGroup>
+  <!-- The PDFium version (PdfiumVersion), shared with the engine. -->
+  <Import Project="$(PdfViewerCoreRoot)build/PdfViewer.Pdfium.props" />
+</Project>

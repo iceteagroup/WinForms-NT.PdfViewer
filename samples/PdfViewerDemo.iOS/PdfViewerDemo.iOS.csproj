@@ -1,0 +1,47 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The PDF viewer demo on iOS and iPadOS: the desktop demo's form (../PdfViewerDemo/DemoForm.cs) hosted by a
+    WinFormsApplicationDelegate of WinForms-NT's iOS backend, with the PDFium framework for iOS
+    (core/build/PdfViewer.Pdfium.targets). Opens the bundled sample. Build on macOS (Xcode, `dotnet workload install ios`):
+      dotnet build samples/PdfViewerDemo.iOS -r iossimulator-arm64
+      xcrun simctl install booted samples/PdfViewerDemo.iOS/bin/Debug/net10.0-ios/iossimulator-arm64/PdfViewerDemo.app
+      xcrun simctl launch booted org.winformsnt.pdfviewer
+    On Linux, tools/ios-compile-check.sh type-checks this code against the iOS reference assembly.
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PdfViewerDemo</AssemblyName>
+    <RootNamespace>PdfViewerDemo</RootNamespace>
+    <ApplicationId>org.winformsnt.pdfviewer</ApplicationId>
+    <ApplicationTitle>PDF Viewer</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <UsesWinFormsNT>true</UsesWinFormsNT>
+    <WinFormsNTBackends>true</WinFormsNTBackends>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1422</NoWarn>
+    <!-- WinForms uses reflection (designer attributes, resources): no trimming. -->
+    <MtouchLink>None</MtouchLink>
+  </PropertyGroup>
+  <!-- The simulator: signed ad hoc (no certificate needed). -->
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
+    <CodesignKey>-</CodesignKey>
+    <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/WinFormsNT.PdfViewer/WinFormsNT.PdfViewer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../PdfViewerDemo/DemoForm.cs" Link="DemoForm.cs" />
+    <BundleResource Include="$(PdfViewerCoreRoot)samples/files/sample.pdf" Link="sample.pdf" />
+  </ItemGroup>
+
+</Project>

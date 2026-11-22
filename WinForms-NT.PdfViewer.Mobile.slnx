@@ -1,0 +1,22 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Solution>
+  <!-- The Android and iOS demos (android and ios workloads; iOS builds on macOS). The desktop solution is
+       WinForms-NT.PdfViewer.slnx. -->
+  <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
+  <Folder Name="/core/">
+    <Project Path="core/src/PdfViewer.Core/PdfViewer.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/WinFormsNT.PdfViewer/WinFormsNT.PdfViewer.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/PdfViewerDemo.Android/PdfViewerDemo.Android.csproj" />
+    <Project Path="samples/PdfViewerDemo.iOS/PdfViewerDemo.iOS.csproj" />
+  </Folder>
+  <!-- WinForms-NT from the checkout next to this one (../winforms-nt): Visual Studio restores only the projects of the open solution. -->
+  <Folder Name="/winforms-nt/">
+    <Project Path="../winforms-nt/src/System.Windows.Forms/System.Windows.Forms.csproj" />
+    <Project Path="../winforms-nt/src/System.Windows.Forms.Android/System.Windows.Forms.Android.csproj" />
+    <Project Path="../winforms-nt/src/System.Windows.Forms.iOS/System.Windows.Forms.iOS.csproj" />
+  </Folder>
+</Solution>

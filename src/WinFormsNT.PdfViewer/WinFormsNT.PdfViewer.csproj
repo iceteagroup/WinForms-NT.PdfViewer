@@ -1,0 +1,46 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The PDF viewer control of WinForms-NT: PdfViewer (a bar with mode tabs and tool rows, a sidebar with thumbnails,
+    outline and attachments, search and comments panels, the pages) on the PDFium engine of PdfViewer.Core. Runs wherever
+    WinForms-NT runs: Windows, macOS, Linux, Android, iOS.
+  -->
+  <PropertyGroup>
+    <RootNamespace>WinFormsNT.PdfViewer</RootNamespace>
+    <UsesWinFormsNT>true</UsesWinFormsNT>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The engine, from the core/ submodule; the package carries PdfViewer.Core.dll. -->
+    <ProjectReference Include="$(PdfViewerCoreRoot)src/PdfViewer.Core/PdfViewer.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.Drawing" />
+    <Using Include="System.Windows.Forms" />
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WinFormsNT.PdfViewer.Tests" />
+  </ItemGroup>
+
+  <!--
+    The package: WinFormsNT.PdfViewer.nuspec (the control, PdfViewer.Core.dll, a PDFium dependency group per platform,
+    the iOS build files). The description, readme (README.md next to this file) and icon are here and in
+    Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <Description>A PDF viewer control for WinForms-NT on PDFium: toolbar with modes, thumbnails, outline, attachments, comments, search, form filling, annotations, signatures and redaction. Windows, macOS, Linux, Android and iOS.</Description>
+    <NuspecFile>WinFormsNT.PdfViewer.nuspec</NuspecFile>
+    <NuspecProperties>version=$(Version);config=$(Configuration);pdfium=$(PdfiumVersion);winformsnt=$(WinFormsNTPackageVersion);authors=$(Authors);description=$(Description);copyright=$(Copyright);projectUrl=$(PackageProjectUrl);repositoryUrl=$(RepositoryUrl);tags=$(PackageTags.Replace(';', ' '))</NuspecProperties>
+    <!-- NU5128: lib/net10.0 serves every platform; the Android and iOS groups only choose the PDFium package. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <!-- The package readme: README.md with its relative paths made absolute (IceTeaGroup). -->
+  <Import Project="$(PdfViewerCoreRoot)build/PdfViewer.PackageReadme.targets" />
+</Project>

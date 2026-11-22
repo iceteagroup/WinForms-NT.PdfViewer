@@ -1,0 +1,54 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The PDF viewer demo on Android: the desktop demo's form (../PdfViewerDemo/DemoForm.cs) hosted by a WinFormsActivity
+    of WinForms-NT's Android backend, with the PDFium build for Android (core/build/PdfViewer.Pdfium.targets). Opens the
+    bundled sample; the toolbar's Open button picks other files. Build and install (android workload, Android SDK):
+      dotnet build samples/PdfViewerDemo.Android -p:AndroidSdkDirectory=<sdk>
+      adb install -r samples/PdfViewerDemo.Android/bin/Debug/net10.0-android/org.winformsnt.pdfviewer-Signed.apk
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PdfViewerDemo</AssemblyName>
+    <RootNamespace>PdfViewerDemo</RootNamespace>
+    <ApplicationId>org.winformsnt.pdfviewer</ApplicationId>
+    <ApplicationTitle>PDF Viewer</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <UsesWinFormsNT>true</UsesWinFormsNT>
+    <WinFormsNTBackends>true</WinFormsNTBackends>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);XA1006</NoWarn>
+    <!-- Phones and the x64 emulator. -->
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <!-- A self-contained APK (no fast deployment): a plain `adb install` works. -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+  <!-- Debug: the JIT, not the interpreter (WinForms-NT draws much slower interpreted; see winforms-nt's Gallery.Android). -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <UseInterpreter>false</UseInterpreter>
+  </PropertyGroup>
+  <!-- Release: the JIT too (no AOT: on a Linux host the Mono AOT compiler needs runtime packs nuget.org does not carry),
+       and no trimming (WinForms uses reflection). -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <UseInterpreter>false</UseInterpreter>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidLinkMode>None</AndroidLinkMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/WinFormsNT.PdfViewer/WinFormsNT.PdfViewer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../PdfViewerDemo/DemoForm.cs" Link="DemoForm.cs" />
+    <AndroidAsset Include="$(PdfViewerCoreRoot)samples/files/sample.pdf" Link="Assets/sample.pdf" />
+  </ItemGroup>
+
+</Project>
