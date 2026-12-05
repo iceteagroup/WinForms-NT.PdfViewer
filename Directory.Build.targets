@@ -13,7 +13,8 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true' and '$(WinFormsNTFromSource)' == 'true'">
     <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms/System.Windows.Forms.csproj" />
-    <PackageReference Include="Managed.System.Drawing" Version="$(SdmVersion)" />
+    <PackageReference Include="$(SdmPackageId)" Version="$(SdmVersion)" />
+    <PackageReference Include="Microsoft.Win32.SystemEvents" Version="$(SdcVersion)" />
     <PackageReference Include="System.Drawing.Common" Version="$(SdcVersion)" ExcludeAssets="compile" />
   </ItemGroup>
   <PropertyGroup>
