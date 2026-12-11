@@ -41,6 +41,15 @@
     <!-- NU5128: lib/net10.0 serves every platform; the Android and iOS groups only choose the PDFium package. -->
     <NoWarn>$(NoWarn);NU5128</NoWarn>
   </PropertyGroup>
+  <!-- The WinForms-NT dependency of the package: the version restore resolved for the floating WinFormsNTVersion. -->
+  <Target Name="WinFormsNTResolvedVersion" BeforeTargets="GenerateNuspec" Condition="'$(WinFormsNTFromSource)' != 'true' and Exists('$(ProjectAssetsFile)')">
+    <PropertyGroup>
+      <_WinFormsNTAssets>$([System.IO.File]::ReadAllText($(ProjectAssetsFile)))</_WinFormsNTAssets>
+      <_WinFormsNTResolved>$([System.Text.RegularExpressions.Regex]::Match($(_WinFormsNTAssets), '(?&lt;="WinForms-NT/)[^"/]+(?=")').Value)</_WinFormsNTResolved>
+      <NuspecProperties Condition="'$(_WinFormsNTResolved)' != ''">$(NuspecProperties.Replace('winformsnt=$(WinFormsNTPackageVersion)', 'winformsnt=$(_WinFormsNTResolved)'))</NuspecProperties>
+    </PropertyGroup>
+    <Message Importance="high" Text="WinForms-NT dependency: $(_WinFormsNTResolved)" />
+  </Target>
   <!-- The package readme: README.md with its relative paths made absolute (IceTeaGroup). -->
   <Import Project="$(PdfViewerCoreRoot)build/PdfViewer.PackageReadme.targets" />
 </Project>

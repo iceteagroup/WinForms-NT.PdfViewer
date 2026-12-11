@@ -14,8 +14,10 @@
          WinForms-NT NuGet package. -->
     <WinFormsNTRoot Condition="'$(WinFormsNTRoot)' == ''">$(MSBuildThisFileDirectory)../winforms-nt/</WinFormsNTRoot>
     <WinFormsNTFromSource Condition="'$(WinFormsNTFromSource)' == '' and Exists('$(WinFormsNTRoot)src/System.Windows.Forms/System.Windows.Forms.csproj')">true</WinFormsNTFromSource>
-    <WinFormsNTVersion Condition="'$(WinFormsNTVersion)' == ''">1.0.0-preview.1</WinFormsNTVersion>
-    <!-- The lowest WinForms-NT version the package depends on (on nuget.org). -->
+    <!-- The newest WinForms-NT, prereleases included. -->
+    <WinFormsNTVersion Condition="'$(WinFormsNTVersion)' == ''">*-*</WinFormsNTVersion>
+    <!-- The lowest WinForms-NT version the package depends on: set at pack time to the version restore resolved
+         (WinFormsNTResolvedVersion in WinFormsNT.PdfViewer.csproj). This floor is used only when building from source. -->
     <WinFormsNTPackageVersion Condition="'$(WinFormsNTPackageVersion)' == ''">1.0.0-preview.1</WinFormsNTPackageVersion>
     <!-- The SDM version WinForms-NT is built with, read from its Directory.Build.props (it changes with WinForms-NT:
          a copy here would downgrade it, NU1605). -->
