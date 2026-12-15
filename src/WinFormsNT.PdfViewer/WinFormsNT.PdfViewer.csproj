@@ -41,11 +41,11 @@
     <!-- NU5128: lib/net10.0 serves every platform; the Android and iOS groups only choose the PDFium package. -->
     <NoWarn>$(NoWarn);NU5128</NoWarn>
   </PropertyGroup>
-  <!-- The WinForms-NT dependency of the package: the version restore resolved for the floating WinFormsNTVersion. -->
+  <!-- The IceTeaGroup.WinForms-NT dependency of the package: the version restore resolved for the floating WinFormsNTVersion. -->
   <Target Name="WinFormsNTResolvedVersion" BeforeTargets="GenerateNuspec" Condition="'$(WinFormsNTFromSource)' != 'true' and Exists('$(ProjectAssetsFile)')">
     <PropertyGroup>
       <_WinFormsNTAssets>$([System.IO.File]::ReadAllText($(ProjectAssetsFile)))</_WinFormsNTAssets>
-      <_WinFormsNTResolved>$([System.Text.RegularExpressions.Regex]::Match($(_WinFormsNTAssets), '(?&lt;="WinForms-NT/)[^"/]+(?=")').Value)</_WinFormsNTResolved>
+      <_WinFormsNTResolved>$([System.Text.RegularExpressions.Regex]::Match($(_WinFormsNTAssets), '(?&lt;="IceTeaGroup.WinForms-NT/)[^"/]+(?=")').Value)</_WinFormsNTResolved>
       <!-- Unescape: a property function returns its result escaped, and NuGet's pack task would then see one property. -->
       <NuspecProperties Condition="'$(_WinFormsNTResolved)' != ''">$([MSBuild]::Unescape($(NuspecProperties.Replace('winformsnt=$(WinFormsNTPackageVersion)', 'winformsnt=$(_WinFormsNTResolved)'))))</NuspecProperties>
     </PropertyGroup>

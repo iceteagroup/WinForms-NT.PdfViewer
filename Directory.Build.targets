@@ -3,7 +3,7 @@
   <!--
     Projects using WinForms-NT set UsesWinFormsNT. From source: project references to the sibling checkout, and the
     compile assets of System.Drawing.Common hidden (SDM references it only for conversion operators; they would make
-    System.Drawing ambiguous), as winforms-nt/Directory.Build.targets does. From the package: the WinForms-NT package,
+    System.Drawing ambiguous), as winforms-nt/Directory.Build.targets does. From the package: the IceTeaGroup.WinForms-NT package,
     whose build targets do the same.
     WinFormsNTBackends adds the desktop backends (Win32, AppKit, SDL3) for applications.
   -->
@@ -35,7 +35,7 @@
     <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms.Mac/System.Windows.Forms.Mac.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true' and '$(WinFormsNTFromSource)' != 'true'">
-    <PackageReference Include="WinForms-NT" Version="$(WinFormsNTVersion)" />
+    <PackageReference Include="IceTeaGroup.WinForms-NT" Version="$(WinFormsNTVersion)" />
   </ItemGroup>
 
   <!-- PDFium for the Android and iOS demos (the desktop builds come with PdfViewer.Core). -->

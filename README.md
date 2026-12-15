@@ -138,7 +138,10 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 ## Building
 
 The control references WinForms-NT from a checkout next to this one (../winforms-nt, or -p:WinFormsNTRoot=...),
-or else the WinForms-NT package (-p:WinFormsNTVersion=...).
+or else the IceTeaGroup.WinForms-NT package (-p:WinFormsNTVersion=...).
+
+The packages are published under the IceTeaGroup.* prefix on nuget.org: this control is IceTeaGroup.WinForms-NT.PdfViewer
+(formerly WinFormsNT.PdfViewer) and depends on IceTeaGroup.WinForms-NT (formerly WinForms-NT).
 
 The engine is the core/ submodule ([PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core)): clone with --recursive, or run
 git submodule update --init in an existing checkout.
@@ -150,7 +153,7 @@ cd WinForms-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests            # the engine and the view controller (34 tests)
 dotnet test tests/WinFormsNT.PdfViewer.Tests      # the control, headless; screenshots in bin/.../screenshots
 dotnet run --project samples/PdfViewerDemo -- --edit [file.pdf]
-dotnet pack src/WinFormsNT.PdfViewer -c Release   # the package (WinFormsNT.PdfViewer.nuspec)
+dotnet pack src/WinFormsNT.PdfViewer -c Release   # the package IceTeaGroup.WinForms-NT.PdfViewer (WinFormsNT.PdfViewer.nuspec)
 ```
 
 To move to the latest engine: git submodule update --remote core, then commit core.
