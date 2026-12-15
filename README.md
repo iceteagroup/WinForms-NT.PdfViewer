@@ -176,9 +176,8 @@ tools/ios-compile-check.sh                                                  # an
 ```
 
 .github/workflows/ios.yml (started by hand: Actions > iOS > Run workflow) builds the iOS demo on a macOS runner, checks
-that the app embeds the PDFium framework, runs it on an iPhone simulator and uploads screenshots and its log. It reads
-iceteagroup/WinForms-NT and the core/ submodule (private): add a repository secret SIBLING\_REPOS\_TOKEN with read
-access to the contents of iceteagroup/WinForms-NT and iceteagroup/PdfViewer-NT.Core.
+that the app embeds the PDFium framework, runs it on an iPhone simulator and uploads screenshots and its log. It checks
+out iceteagroup/WinForms-NT and the core/ submodule, both public: no token or secret is needed.
 
 The demos reference the projects, not the package: core/build/PdfViewer.Pdfium.targets (imported by
 Directory.Build.targets) gives them the PDFium build of their platform. Applications using the package need nothing.

@@ -46,7 +46,8 @@
     <PropertyGroup>
       <_WinFormsNTAssets>$([System.IO.File]::ReadAllText($(ProjectAssetsFile)))</_WinFormsNTAssets>
       <_WinFormsNTResolved>$([System.Text.RegularExpressions.Regex]::Match($(_WinFormsNTAssets), '(?&lt;="WinForms-NT/)[^"/]+(?=")').Value)</_WinFormsNTResolved>
-      <NuspecProperties Condition="'$(_WinFormsNTResolved)' != ''">$(NuspecProperties.Replace('winformsnt=$(WinFormsNTPackageVersion)', 'winformsnt=$(_WinFormsNTResolved)'))</NuspecProperties>
+      <!-- Unescape: a property function returns its result escaped, and NuGet's pack task would then see one property. -->
+      <NuspecProperties Condition="'$(_WinFormsNTResolved)' != ''">$([MSBuild]::Unescape($(NuspecProperties.Replace('winformsnt=$(WinFormsNTPackageVersion)', 'winformsnt=$(_WinFormsNTResolved)'))))</NuspecProperties>
     </PropertyGroup>
     <Message Importance="high" Text="WinForms-NT dependency: $(_WinFormsNTResolved)" />
   </Target>
