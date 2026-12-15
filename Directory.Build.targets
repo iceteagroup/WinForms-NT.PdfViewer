@@ -1,40 +1,13 @@
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
 <Project>
   <!--
-    Projects using WinForms-NT set UsesWinFormsNT. From source: project references to the sibling checkout, and the
-    compile assets of System.Drawing.Common hidden (SDM references it only for conversion operators; they would make
-    System.Drawing ambiguous), as winforms-nt/Directory.Build.targets does. From the package: the IceTeaGroup.WinForms-NT package,
-    whose build targets do the same.
-    WinFormsNTBackends adds the desktop backends (Win32, AppKit, SDL3) for applications.
+    Projects using WinForms-NT set UsesWinFormsNT: the IceTeaGroup.WinForms-NT package from nuget.org (WinFormsNTVersion,
+    not pinned), with the backends of every platform (desktop: Win32, AppKit and SDL3, chosen at run time; Android; iOS).
   -->
   <PropertyGroup Condition="'$(UsesWinFormsNT)' == 'true'">
-    <SdcVersion>$([System.Text.RegularExpressions.Regex]::Match('$(TargetFramework)', '\d+\.\d+')).0</SdcVersion>
     <NoWarn>$(NoWarn);WFNT0001;WFO5001;CA1416</NoWarn>
   </PropertyGroup>
-  <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true' and '$(WinFormsNTFromSource)' == 'true'">
-    <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms/System.Windows.Forms.csproj" />
-    <PackageReference Include="$(SdmPackageId)" Version="$(SdmVersion)" />
-    <PackageReference Include="Microsoft.Win32.SystemEvents" Version="$(SdcVersion)" />
-    <PackageReference Include="System.Drawing.Common" Version="$(SdcVersion)" ExcludeAssets="compile" />
-  </ItemGroup>
-  <PropertyGroup>
-    <_PdfViewerPlatform>desktop</_PdfViewerPlatform>
-    <_PdfViewerPlatform Condition="'$(TargetPlatformIdentifier)' == 'android'">android</_PdfViewerPlatform>
-    <_PdfViewerPlatform Condition="'$(TargetPlatformIdentifier)' == 'ios'">ios</_PdfViewerPlatform>
-  </PropertyGroup>
-  <!-- WinFormsNTBackends: the backend of the target platform (desktop: Win32, AppKit and SDL3, chosen at run time). -->
-  <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true' and '$(WinFormsNTBackends)' == 'true' and '$(WinFormsNTFromSource)' == 'true' and '$(_PdfViewerPlatform)' == 'android'">
-    <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms.Android/System.Windows.Forms.Android.csproj" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true' and '$(WinFormsNTBackends)' == 'true' and '$(WinFormsNTFromSource)' == 'true' and '$(_PdfViewerPlatform)' == 'ios'">
-    <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms.iOS/System.Windows.Forms.iOS.csproj" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true' and '$(WinFormsNTBackends)' == 'true' and '$(WinFormsNTFromSource)' == 'true' and '$(_PdfViewerPlatform)' == 'desktop'">
-    <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms.Sdl/System.Windows.Forms.Sdl.csproj" />
-    <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms.Win32/System.Windows.Forms.Win32.csproj" />
-    <ProjectReference Include="$(WinFormsNTRoot)src/System.Windows.Forms.Mac/System.Windows.Forms.Mac.csproj" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true' and '$(WinFormsNTFromSource)' != 'true'">
+  <ItemGroup Condition="'$(UsesWinFormsNT)' == 'true'">
     <PackageReference Include="IceTeaGroup.WinForms-NT" Version="$(WinFormsNTVersion)" />
   </ItemGroup>
 

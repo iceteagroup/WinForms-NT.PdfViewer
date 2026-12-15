@@ -42,7 +42,7 @@
     <NoWarn>$(NoWarn);NU5128</NoWarn>
   </PropertyGroup>
   <!-- The IceTeaGroup.WinForms-NT dependency of the package: the version restore resolved for the floating WinFormsNTVersion. -->
-  <Target Name="WinFormsNTResolvedVersion" BeforeTargets="GenerateNuspec" Condition="'$(WinFormsNTFromSource)' != 'true' and Exists('$(ProjectAssetsFile)')">
+  <Target Name="WinFormsNTResolvedVersion" BeforeTargets="GenerateNuspec" Condition="Exists('$(ProjectAssetsFile)')">
     <PropertyGroup>
       <_WinFormsNTAssets>$([System.IO.File]::ReadAllText($(ProjectAssetsFile)))</_WinFormsNTAssets>
       <_WinFormsNTResolved>$([System.Text.RegularExpressions.Regex]::Match($(_WinFormsNTAssets), '(?&lt;="IceTeaGroup.WinForms-NT/)[^"/]+(?=")').Value)</_WinFormsNTResolved>

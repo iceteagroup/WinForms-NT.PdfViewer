@@ -7,8 +7,8 @@
 # "nuget"; the repository variable NUGET_USER is the nuget.org account that owns the policy. Every NT repository
 # publishes to nuget.org from a publish.yml of this shape.
 #
-# The build uses the IceTeaGroup.WinForms-NT package from nuget.org (no sibling checkout here, so Directory.Build.props picks
-# package mode): the winforms-nt-version input, else the newest IceTeaGroup.WinForms-NT on nuget.org, prereleases and unlisted
+# The build uses the IceTeaGroup.WinForms-NT package from nuget.org (NuGet.config has nuget.org only): the
+# winforms-nt-version input, else the newest IceTeaGroup.WinForms-NT on nuget.org, prereleases and unlisted
 # versions included. The package depends on that exact version as its lowest WinForms-NT.
 # The core/ submodule (PdfViewer-NT.Core) is public: the checkout needs no token.
 #
@@ -88,19 +88,6 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "WinForms-NT $version"
-
-      # nuget.org only: NuGet.config's local source is the sibling checkout of local development, absent here.
-      - name: NuGet sources (nuget.org)
-        run: |
-          cat > NuGet.config <<'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <configuration>
-            <packageSources>
-              <clear />
-              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
-            </packageSources>
-          </configuration>
-          EOF
 
       - name: Pack IceTeaGroup.WinForms-NT.PdfViewer
         env:

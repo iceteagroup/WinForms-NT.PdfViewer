@@ -13,10 +13,4 @@
     <Project Path="samples/PdfViewerDemo.Android/PdfViewerDemo.Android.csproj" />
     <Project Path="samples/PdfViewerDemo.iOS/PdfViewerDemo.iOS.csproj" />
   </Folder>
-  <!-- WinForms-NT from the checkout next to this one (../winforms-nt): Visual Studio restores only the projects of the open solution. -->
-  <Folder Name="/winforms-nt/">
-    <Project Path="../winforms-nt/src/System.Windows.Forms/System.Windows.Forms.csproj" />
-    <Project Path="../winforms-nt/src/System.Windows.Forms.Android/System.Windows.Forms.Android.csproj" />
-    <Project Path="../winforms-nt/src/System.Windows.Forms.iOS/System.Windows.Forms.iOS.csproj" />
-  </Folder>
 </Solution>

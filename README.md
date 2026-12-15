@@ -137,8 +137,8 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 
 ## Building
 
-The control references WinForms-NT from a checkout next to this one (../winforms-nt, or -p:WinFormsNTRoot=...),
-or else the IceTeaGroup.WinForms-NT package (-p:WinFormsNTVersion=...).
+The control references the IceTeaGroup.WinForms-NT package from nuget.org (`WinFormsNTVersion`, default the newest;
+NuGet.config has nuget.org only).
 
 The packages are published under the IceTeaGroup.* prefix on nuget.org: this control is IceTeaGroup.WinForms-NT.PdfViewer
 (formerly WinFormsNT.PdfViewer) and depends on IceTeaGroup.WinForms-NT (formerly WinForms-NT).
@@ -147,7 +147,6 @@ The engine is the core/ submodule ([PdfViewer-NT.Core](https://github.com/icetea
 git submodule update --init in an existing checkout.
 
 ```bash
-git clone https://github.com/iceteagroup/winforms-nt
 git clone --recursive https://github.com/iceteagroup/WinForms-NT.PdfViewer
 cd WinForms-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests            # the engine and the view controller (34 tests)
@@ -186,7 +185,7 @@ The demos reference the projects, not the package: core/build/PdfViewer.Pdfium.t
 Directory.Build.targets) gives them the PDFium build of their platform. Applications using the package need nothing.
 
 
-WinForms-NT.PdfViewer.slnx holds the library, the engine (from core/), the demo and the tests: open it in Visual Studio (17.13 or later) or Rider, or dotnet build WinForms-NT.PdfViewer.slnx / dotnet test WinForms-NT.PdfViewer.slnx. It includes the WinForms-NT projects of ../winforms-nt (Visual Studio restores only the projects of the open solution).
+WinForms-NT.PdfViewer.slnx holds the library, the engine (from core/), the demo and the tests: open it in Visual Studio (17.13 or later) or Rider, or dotnet build WinForms-NT.PdfViewer.slnx / dotnet test WinForms-NT.PdfViewer.slnx.
 
 ## Layout
 

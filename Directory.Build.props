@@ -10,22 +10,12 @@
     <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
     <PdfViewerCoreRoot>$(MSBuildThisFileDirectory)core/</PdfViewerCoreRoot>
     <Version>1.0.0-preview.1</Version>
-    <!-- WinForms-NT: the sibling checkout (built from source with project references) when it exists, otherwise the
-         IceTeaGroup.WinForms-NT NuGet package. -->
-    <WinFormsNTRoot Condition="'$(WinFormsNTRoot)' == ''">$(MSBuildThisFileDirectory)../winforms-nt/</WinFormsNTRoot>
-    <WinFormsNTFromSource Condition="'$(WinFormsNTFromSource)' == '' and Exists('$(WinFormsNTRoot)src/System.Windows.Forms/System.Windows.Forms.csproj')">true</WinFormsNTFromSource>
-    <!-- The newest WinForms-NT, prereleases included. -->
+    <!-- WinForms-NT: the IceTeaGroup.WinForms-NT package from nuget.org (Directory.Build.targets), the newest, prereleases
+         included. -->
     <WinFormsNTVersion Condition="'$(WinFormsNTVersion)' == ''">*-*</WinFormsNTVersion>
     <!-- The lowest WinForms-NT version the package depends on: set at pack time to the version restore resolved
-         (WinFormsNTResolvedVersion in WinFormsNT.PdfViewer.csproj). This floor is used only when building from source. -->
+         (WinFormsNTResolvedVersion in WinFormsNT.PdfViewer.csproj). -->
     <WinFormsNTPackageVersion Condition="'$(WinFormsNTPackageVersion)' == ''">1.0.0-preview.1</WinFormsNTPackageVersion>
-    <!-- The SDM version WinForms-NT is built with, read from its Directory.Build.props (it changes with WinForms-NT:
-         a copy here would downgrade it, NU1605). -->
-    <SdmVersion Condition="'$(SdmVersion)' == '' and '$(WinFormsNTFromSource)' == 'true'">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(WinFormsNTRoot)Directory.Build.props')), '(?&lt;=&lt;SdmVersion&gt;)[^&lt;]+').Value)</SdmVersion>
-    <!-- The SDM package id, also read from it: IceTeaGroup.SystemDrawing-NT (nuget.org), or Managed.System.Drawing when
-         tools/update-sdm.sh points WinForms-NT at a branch build in its packages/ folder. -->
-    <SdmPackageId Condition="'$(SdmPackageId)' == '' and '$(WinFormsNTFromSource)' == 'true'">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(WinFormsNTRoot)Directory.Build.props')), '(?&lt;=&lt;SdmPackageId&gt;)[^&lt;]+').Value)</SdmPackageId>
-    <SdmPackageId Condition="'$(SdmPackageId)' == ''">Managed.System.Drawing</SdmPackageId>
     <Authors>Gianluca Pivato, Ice Tea Group</Authors>
     <Company>Ice Tea Group LLC</Company>
     <Copyright>Copyright (c) Ice Tea Group LLC</Copyright>

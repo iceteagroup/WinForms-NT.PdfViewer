@@ -14,12 +14,4 @@
   <Folder Name="/tests/">
     <Project Path="tests/WinFormsNT.PdfViewer.Tests/WinFormsNT.PdfViewer.Tests.csproj" />
   </Folder>
-  <!-- WinForms-NT from the checkout next to this one (../winforms-nt): Visual Studio restores only the projects of the open solution. -->
-  <Folder Name="/winforms-nt/">
-    <Project Path="../winforms-nt/src/System.Windows.Forms/System.Windows.Forms.csproj" />
-    <Project Path="../winforms-nt/src/System.Windows.Forms.Sdl/System.Windows.Forms.Sdl.csproj" />
-    <Project Path="../winforms-nt/src/System.Windows.Forms.Win32/System.Windows.Forms.Win32.csproj" />
-    <Project Path="../winforms-nt/src/System.Windows.Forms.Mac/System.Windows.Forms.Mac.csproj" />
-    <Project Path="../winforms-nt/src/System.Windows.Forms.WebView.Mac/System.Windows.Forms.WebView.Mac.csproj" />
-  </Folder>
 </Solution>
