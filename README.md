@@ -211,7 +211,7 @@ emulator (x86_64, software emulation): pages rendered sharp at the screen's dens
 page, the new toolbar shows its phone layout and the Annotate tools (screenshots above), a tap on a form field opens the on-screen keyboard, scrolls the field above it, and the typed text (and Backspace)
 reaches the field. Not yet run on a phone. iOS: the demo's code is type-checked against
 the iOS reference assembly, and the PDFium frameworks were checked (dynamic libraries for the device and both simulators,
-every function the engine binds, the install name the engine loads); the app has not been built on macOS yet (.github/workflows/ios.yml does it, once its token secret is set). Not yet run on
+every function the engine binds, the install name the engine loads); the app has not been built on macOS yet (.github/workflows/ios.yml does it, started by hand). Not yet run on
 a real desktop display (Win32, AppKit, SDL3), nor printed on paper; touch and the on-screen keyboard are written but
 untested.
 Digital (certificate) signatures are planned, not done: see [EDITING.md](https://github.com/iceteagroup/PdfViewer-NT.Core/blob/main/docs/EDITING.md).
@@ -224,7 +224,7 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 | Project | What it is | Website | Source |
 |---|---|---|---|
-| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [system-drawing.org](https://system-drawing.org) | [iceteagrouplab/System.Drawing.Managed](https://github.com/iceteagrouplab/System.Drawing.Managed) |
+| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [systemdrawing-nt.org](https://systemdrawing-nt.org) | [iceteagroup/System.Drawing.Managed](https://github.com/iceteagroup/System.Drawing.Managed) |
 | WinForms-NT | Windows Forms on every platform | [winforms-nt.org](https://winforms-nt.org) | [iceteagroup/WinForms-NT](https://github.com/iceteagroup/WinForms-NT) |
 | WPF-NT | WPF on every platform | [wpf-nt.org](https://wpf-nt.org) | [iceteagroup/WPF-NT](https://github.com/iceteagroup/WPF-NT) |
 | MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [iceteagroup/MAUI-NT](https://github.com/iceteagroup/MAUI-NT) |
