@@ -185,7 +185,7 @@ The demos reference the projects, not the package: core/build/PdfViewer.Pdfium.t
 Directory.Build.targets) gives them the PDFium build of their platform. Applications using the package need nothing.
 
 
-WinForms-NT.PdfViewer.slnx holds the library, the engine (from core/), the demo and the tests: open it in Visual Studio (17.13 or later) or Rider, or dotnet build WinForms-NT.PdfViewer.slnx / dotnet test WinForms-NT.PdfViewer.slnx.
+WinForms-NT.PdfViewer.slnx holds the library, the engine (from core/), the demo and the tests: open it in Visual Studio 2026 or later or Rider, or dotnet build WinForms-NT.PdfViewer.slnx / dotnet test WinForms-NT.PdfViewer.slnx.
 
 ## Layout
 
