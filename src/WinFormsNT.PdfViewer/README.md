@@ -1,3 +1,5 @@
+[![WinForms-NT.PdfViewer: PDF in your WinForms app. View, sign, redact. Built on PDFium.](https://raw.githubusercontent.com/iceteagroup/WinForms-NT.PdfViewer/main/docs/images/banner/banner-dark.svg)](https://winforms-nt.org)
+
 # WinFormsNT.PdfViewer
 
 **A modern PDF viewer and editor control for [WinForms-NT](https://winforms-nt.org): one Windows Forms control for

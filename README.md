@@ -1,3 +1,7 @@
+<p align="center">
+<a href="https://winforms-nt.org"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/banner/banner-dark.svg"><img src="docs/images/banner/banner-light.svg" alt="WinForms-NT.PdfViewer: PDF in your WinForms app. View, sign, redact. Built on PDFium." width="100%"></picture></a>
+</p>
+
 # WinForms-NT.PdfViewer
 
 A PDF viewer control for [WinForms-NT](https://github.com/iceteagroup/WinForms-NT) (Windows Forms on Windows, macOS,
