@@ -159,6 +159,11 @@ dotnet run --project samples/PdfViewerDemo -- --edit [file.pdf]
 dotnet pack src/WinFormsNT.PdfViewer -c Release   # the package IceTeaGroup.WinForms-NT.PdfViewer (WinFormsNT.PdfViewer.nuspec)
 ```
 
+A release needs passing tests: run `tools/test-release.sh` on Linux with everything committed and merge the record it writes
+(`tools/release-tests.txt`) with the pull request. The Publish workflow looks for the record of exactly this source and runs no
+tests itself, so any later change needs a new run. A manual run can go without in an emergency ("Publish without
+tests"); a tag can not. `--no-record` only runs the tests; `tools/release-tests.sh` lists them.
+
 To move to the latest engine: git submodule update --remote core, then commit core.
 
 PDFium comes from bblanchon.PDFium.Win32, .Linux and .macOS for desktop applications, bblanchon.PDFium.Android
